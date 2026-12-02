@@ -83,6 +83,10 @@ export const site = {
   // Example: { text: '...', by: 'R.K.', source: 'Google review' }
   reviews: [],
 
+  // Small "Website by" credit at the very bottom. Empty url = name shown without a link.
+  // The link gets ?utm_source=... added so visits show up in your portfolio's analytics.
+  builtBy: { name: 'Suraj Dombale', url: 'https://surajdombale.github.io/profile/', ref: 'suhasdombale' },
+
   // Shown near the form and in the footer. Keep it.
   crisis: {
     text: 'This website is not for emergencies. If you or someone you know is at immediate risk, call 112, or Tele-MANAS on 14416 (free, 24×7, many Indian languages).',

@@ -8,6 +8,21 @@ const photo = (file) => (file ? `${base}/photos/${file}` : '');
 const ext = { target: '_blank', rel: 'noopener noreferrer' };
 const initials = site.name.split(' ').map((w) => w[0]).join('');
 
+// Credit link with UTM tags, so portfolio analytics can tell visits came from this site.
+const builtByLink = (() => {
+  const b = site.builtBy;
+  if (!b?.url) return '';
+  try {
+    const u = new URL(b.url);
+    u.searchParams.set('utm_source', b.ref || 'client-site');
+    u.searchParams.set('utm_medium', 'footer_credit');
+    u.searchParams.set('utm_campaign', 'built_by');
+    return u.toString();
+  } catch {
+    return b.url;
+  }
+})();
+
 const Icon = ({ d }) => (
   <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{d}</svg>
 );
@@ -290,6 +305,14 @@ export default function Site() {
           ))}.
         </p>
         <small>© {new Date().getFullYear()} {site.name}</small>
+        {site.builtBy?.name && (
+          <p className="credit">
+            Website by{' '}
+            {builtByLink
+              ? <a href={builtByLink} target="_blank" rel="noopener">{site.builtBy.name}</a>
+              : site.builtBy.name}
+          </p>
+        )}
       </footer>
 
       <div className="mbar">
